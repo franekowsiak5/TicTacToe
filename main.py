@@ -1,13 +1,14 @@
 import pygame
 import sys
+import random
 
 pygame.init()
 pygame.font.init()
 
 width,height=500,500
-font = pygame.font.SysFont('Arial', 40)
+font = pygame.font.SysFont('Arial', 32)
 screen = pygame.display.set_mode((width,height))
-pygame.display.set_caption("Triple T")
+pygame.display.set_caption("TicTacToe")
 square_size = 100
 xn = pygame.image.load("x.png")
 xn = pygame.transform.scale(xn,(square_size,square_size))
@@ -26,6 +27,9 @@ margin = 2
 # 2 = krzyżyk
 # 3/4 = element wygrywającej kombinacji (podświetlenie)
 lista = [0,0,0,0,0,0,0,0,0]
+
+wynik=[0,0] #[0] = kolko, [1] = krzyzyk
+
 
 
 
@@ -67,7 +71,7 @@ def czy_wygrana():
     lista_wyg=[(0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6)]
     for i in lista_wyg:
         if lista[i[0]] == lista[i[1]] == lista[i[2]] and lista[i[0]] != 0:
-            return [True, i]
+            return [True, i, lista[i[0]]] #gra została wygrana, wygrywający zestaw, wygrywający symbol 1/2, czyli o/x
     return [False, None]
 
 def reset():
@@ -76,8 +80,11 @@ def reset():
     global win_condition
     win_condition = False
 win_condition = False
-kolej = True #True -> kolko, False-> krzyzyk
-reset_button = Button(500/2 - 100/2,10,100,50,"Reset")
+
+kolej = random.choice([True, False]) #True -> kolko, False-> krzyzyk, #random.choice żeby losowac kolej na początku gry
+reset_button = Button(500/2 +10,10,100,50,"Reset")
+
+
 while True:
     for event in pygame.event.get() :
         if event.type == pygame.QUIT:
@@ -93,15 +100,26 @@ while True:
                         lista[kwadrat_index] = 1
                     else:
                         lista[kwadrat_index] = 2
-                    # zmiana tury
-                    kolej = not kolej
+                    kolej = not kolej # zmiana tury
                 czy_wygrana_result = czy_wygrana()
                 if czy_wygrana_result[0]:
+
+                    #sprawdza kto wygrał i zmienia wynik
+                    if czy_wygrana_result[2] == 1: #kolko
+                        wynik[0] += 1
+                        print(wynik[0])
+                    elif czy_wygrana_result[2] == 2: #krzyzyk
+                        wynik[1] += 1
+                        print(wynik[1])
+
+                    #sprawdza kto wygrał i zmienia kolor symbolu na planszy
                     for i in czy_wygrana_result[1]:
-                        if lista[i] == 1:
+                        if lista[i] == 1: #kolko
                             lista[i] = 3
-                        elif lista[i] == 2:
+                        elif lista[i] == 2: #krzyzyk
                             lista[i] = 4
+
+
                     win_condition = True
 
                 
@@ -109,6 +127,15 @@ while True:
                 
 
     screen.fill((128,128,127))
+    
+    #wynik w UI
+    pygame.draw.rect(screen,(255,255,255),(140,10,100,50))
+    wynik_font = pygame.font.SysFont("Arial", 20)
+    wynik_text_surf = wynik_font.render((f"o:{wynik[0]} x:{wynik[1]} "), True, (0,0,0))
+    wynik_text_rect = wynik_text_surf.get_rect(center=(190,35))
+    screen.blit(wynik_text_surf, wynik_text_rect)
+
+
 
     reset_button.draw(screen)
     for y in range(3):
