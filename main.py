@@ -81,7 +81,10 @@ def reset():
     lista.clear()
     lista.extend([0,0,0,0,0,0,0,0,0])
     global win_condition
+    global kolej
     win_condition = False
+    kolej = random.choice([True, False])
+
 win_condition = False
 
 kolej = random.choice([True, False]) #True -> kolko, False-> krzyzyk, #random.choice żeby losowac kolej na początku gry
