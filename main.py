@@ -82,6 +82,12 @@ def reset():
 win_condition = False
 
 kolej = random.choice([True, False]) #True -> kolko, False-> krzyzyk, #random.choice żeby losowac kolej na początku gry
+
+if kolej:
+    kolej_symbol = "o"
+else:
+    kolej_symbol = "x"
+    
 reset_button = Button(500/2 +10,10,100,50,"Reset")
 
 
@@ -100,10 +106,16 @@ while True:
                         lista[kwadrat_index] = 1
                     else:
                         lista[kwadrat_index] = 2
+
                     kolej = not kolej # zmiana tury
+
+                    if kolej:
+                        kolej_symbol = "o"
+                    else:
+                        kolej_symbol = "x"
+
                 czy_wygrana_result = czy_wygrana()
                 if czy_wygrana_result[0]:
-
                     #sprawdza kto wygrał i zmienia wynik
                     if czy_wygrana_result[2] == 1: #kolko
                         wynik[0] += 1
@@ -134,6 +146,13 @@ while True:
     wynik_text_surf = wynik_font.render((f"o:{wynik[0]} x:{wynik[1]} "), True, (0,0,0))
     wynik_text_rect = wynik_text_surf.get_rect(center=(190,35))
     screen.blit(wynik_text_surf, wynik_text_rect)
+
+    #kolej w UI
+    pygame.draw.rect(screen,(255,255,255),(140,415,220,50))
+    kolej_font = pygame.font.SysFont("Arial", 20)
+    kolej_text_surf = kolej_font.render((f"kolej {kolej_symbol} "), True, (0,0,0))
+    kolej_text_rect = kolej_text_surf.get_rect(center=(250,440))
+    screen.blit(kolej_text_surf, kolej_text_rect)
 
 
 
