@@ -2,9 +2,10 @@ import pygame
 import sys
 
 pygame.init()
+pygame.font.init()
 
 width,height=500,500
-
+font = pygame.font.SysFont('Arial', 40)
 screen = pygame.display.set_mode((width,height))
 pygame.display.set_caption("Triple T")
 square_size = 100
@@ -22,9 +23,30 @@ margin = 10
 
 lista = [0,0,0,0,0,0,0,0,0] #1-kolko, 2-krzyzyk
 
+
+
+class Button:
+    def __init__(self,x,y,w,h,text):
+        self.x = x
+        self.y = y
+        self.w = w
+        self.h = h
+        self.text = text
+
+    def draw(self,screen):
+        pygame.draw.rect(screen,(255,255,255),(self.x,self.y,self.w,self.h))
+        text_surface = font.render(self.text, True, (0, 0, 0))
+        text_rect = text_surface.get_rect(center=(self.x + self.w / 2, self.y + self.h / 2))
+        screen.blit(text_surface, text_rect)
+    
+    def is_clicked(self,mouse_pos, function):
+        if mouse_pos[0] >= self.x and mouse_pos[0] <= self.x + self.w:
+            if mouse_pos[1] >= self.y and mouse_pos[1] <= self.y + self.h:
+                function()
+
 def get_square_pos(x,y):
-    x_pos = margin * x + (x * square_size)+(width / 2 - ((square_size + margin) * 3) / 2)
-    y_pos = margin * y + (y * square_size)+(height / 2 - ((square_size + margin) * 3) / 2)
+    x_pos = (square_size + margin) * x +(width / 2 - ((square_size) * 3 + (margin * 2)) / 2)
+    y_pos = (square_size + margin) * y +(height / 2 - ((square_size) * 3 + (margin * 2)) / 2)
     return (x_pos,y_pos)
 
 def sprawdz():
@@ -48,6 +70,7 @@ def czy_wygrana():
     return False
 
 kolej = True #True -> kolko, False-> krzyzyk
+reset_button = Button(500/2 + 100/2,10,100,50,"Reset")
 while True:
     for event in pygame.event.get() :
         if event.type == pygame.QUIT:
@@ -67,13 +90,14 @@ while True:
                     lista = [0,0,0,0,0,0,0,0,0] #1-kolko, 2-krzyzyk
 
                 kolej = not kolej
+                reset_button.is_clicked(pygame.mouse.get_pos(), lambda: lista.clear() or lista.extend([0,0,0,0,0,0,0,0,0]))
                 
-
+    
 
 
     screen.fill((128,128,127))
 
-
+    reset_button.draw(screen)
     for y in range(3):
         for x in range(3):
             x_pos, y_pos = get_square_pos(x, y)
