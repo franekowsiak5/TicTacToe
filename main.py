@@ -6,7 +6,11 @@ pygame.init()
 pygame.font.init()
 
 width,height=500,500
+
+wynik_font = pygame.font.SysFont("Arial", 20)
+kolej_font = pygame.font.SysFont("Arial", 20)
 font = pygame.font.SysFont('Arial', 32)
+
 screen = pygame.display.set_mode((width,height))
 pygame.display.set_caption("TicTacToe")
 square_size = 100
@@ -29,7 +33,6 @@ margin = 2
 lista = [0,0,0,0,0,0,0,0,0]
 
 wynik=[0,0] #[0] = kolko, [1] = krzyzyk
-
 
 
 
@@ -142,14 +145,12 @@ while True:
     
     #wynik w UI
     pygame.draw.rect(screen,(255,255,255),(140,10,100,50))
-    wynik_font = pygame.font.SysFont("Arial", 20)
     wynik_text_surf = wynik_font.render((f"o:{wynik[0]} x:{wynik[1]} "), True, (0,0,0))
     wynik_text_rect = wynik_text_surf.get_rect(center=(190,35))
     screen.blit(wynik_text_surf, wynik_text_rect)
 
     #kolej w UI
     pygame.draw.rect(screen,(255,255,255),(140,415,220,50))
-    kolej_font = pygame.font.SysFont("Arial", 20)
     kolej_text_surf = kolej_font.render((f"kolej {kolej_symbol} "), True, (0,0,0))
     kolej_text_rect = kolej_text_surf.get_rect(center=(250,440))
     screen.blit(kolej_text_surf, kolej_text_rect)
