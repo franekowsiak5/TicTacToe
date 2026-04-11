@@ -20,8 +20,12 @@ o_z = pygame.transform.scale(o_z,(square_size,square_size))
 
 margin = 10
 
-
-lista = [0,0,0,0,0,0,0,0,0] #1-kolko, 2-krzyzyk
+# plansza 3x3:
+# 0 = puste
+# 1 = kółko
+# 2 = krzyżyk
+# 3/4 = element wygrywającej kombinacji (podświetlenie)
+lista = [0,0,0,0,0,0,0,0,0]
 
 
 
@@ -56,7 +60,9 @@ def sprawdz():
             if pygame.mouse.get_pos()[0] >=  x_pos and pygame.mouse.get_pos()[0] <= x_pos + square_size:
                 if  pygame.mouse.get_pos()[1] >= y_pos and pygame.mouse.get_pos()[1] <= y_pos + square_size:
                     return x+(y*3)
-                
+
+
+# sprawdzanie warunków wygranej (8 możliwych kombinacji)      
 def czy_wygrana():
     lista_wyg=[(0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6)]
     for i in lista_wyg:
@@ -81,6 +87,7 @@ while True:
         if event.type == pygame.MOUSEBUTTONDOWN:
             if event.button == 1:
                 kwadrat_index = sprawdz()
+                # ruch tylko jeśli pole jest wolne i nie ma wygranej
                 if kwadrat_index != None and lista[kwadrat_index] == 0 and not win_condition:
                     if kolej :
                         lista[kwadrat_index] = 1
@@ -95,6 +102,7 @@ while True:
                             lista[i] = 4
                     win_condition = True
 
+                # zmiana tury
                 kolej = not kolej
                 reset_button.is_clicked(pygame.mouse.get_pos(), reset)
                 
