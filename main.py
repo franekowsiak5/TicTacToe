@@ -122,10 +122,8 @@ while True:
                     #sprawdza kto wygrał i zmienia wynik
                     if czy_wygrana_result[2] == 1: #kolko
                         wynik[0] += 1
-                        print(wynik[0])
                     elif czy_wygrana_result[2] == 2: #krzyzyk
                         wynik[1] += 1
-                        print(wynik[1])
 
                     #sprawdza kto wygrał i zmienia kolor symbolu na planszy
                     for i in czy_wygrana_result[1]:
