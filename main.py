@@ -7,25 +7,32 @@ width,height=500,500
 
 screen = pygame.display.set_mode((width,height))
 pygame.display.set_caption("Triple T")
-
+square_size = 100
 xn = pygame.image.load("x.png")
-xn = pygame.transform.scale(xn,(100,100))
+xn = pygame.transform.scale(xn,(square_size,square_size))
 x_z = pygame.image.load("x_z.png")
-x_z = pygame.transform.scale(x_z,(100,100))
+x_z = pygame.transform.scale(x_z,(square_size,square_size))
 o = pygame.image.load("o.png")
-o = pygame.transform.scale(o,(100,100))
+o = pygame.transform.scale(o,(square_size,square_size))
 o_z = pygame.image.load("o_z.png")
-o_z = pygame.transform.scale(o_z,(100,100))
+o_z = pygame.transform.scale(o_z,(square_size,square_size))
 
 margin = 10
 
+
 lista = [0,0,0,0,0,0,0,0,0] #1-kolko, 2-krzyzyk
+
+def get_square_pos(x,y):
+    x_pos = margin * x + (x * square_size)+(width / 2 - ((square_size + margin) * 3) / 2)
+    y_pos = margin * y + (y * square_size)+(height / 2 - ((square_size + margin) * 3) / 2)
+    return (x_pos,y_pos)
 
 def sprawdz():
     for y in range(3):
         for x in range(3):
-            if pygame.mouse.get_pos()[0] >=  (margin * x + (x * 100)+85) and pygame.mouse.get_pos()[0] <= (margin * x + (x * 100) + 85 + 100):
-                if  pygame.mouse.get_pos()[1] >= (margin * y + (y * 100)+85) and pygame.mouse.get_pos()[1] <= (margin * y + (y * 100) + 85 + 100):
+            x_pos, y_pos = get_square_pos(x, y)
+            if pygame.mouse.get_pos()[0] >=  x_pos and pygame.mouse.get_pos()[0] <= x_pos + square_size:
+                if  pygame.mouse.get_pos()[1] >= y_pos and pygame.mouse.get_pos()[1] <= y_pos + square_size:
                     return x+(y*3)
                 
 def czy_wygrana():
@@ -69,12 +76,13 @@ while True:
 
     for y in range(3):
         for x in range(3):
+            x_pos, y_pos = get_square_pos(x, y)
             if lista[x+(y*3)] == 1:
-                screen.blit(o,((margin * x + (x * 100)+85),(margin * y + (y * 100)+85)))
+                screen.blit(o,(x_pos,y_pos))
             elif lista[x+(y*3)] == 2:
-                screen.blit(xn,((margin * x + (x * 100)+85),(margin * y + (y * 100)+85)))
+                screen.blit(xn,(x_pos,y_pos))
             else:
-                pygame.draw.rect(screen,(255,255,255),((margin * x + (x * 100)+85),(margin * y + (y * 100)+85),100,100))
+                pygame.draw.rect(screen,(255,255,255),(x_pos,y_pos,square_size,square_size))
 
 
 
