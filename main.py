@@ -18,7 +18,7 @@ o = pygame.transform.scale(o,(square_size,square_size))
 o_z = pygame.image.load("o_z.png")
 o_z = pygame.transform.scale(o_z,(square_size,square_size))
 
-margin = 10
+margin = 2
 
 # plansza 3x3:
 # 0 = puste
@@ -93,6 +93,8 @@ while True:
                         lista[kwadrat_index] = 1
                     else:
                         lista[kwadrat_index] = 2
+                    # zmiana tury
+                    kolej = not kolej
                 czy_wygrana_result = czy_wygrana()
                 if czy_wygrana_result[0]:
                     for i in czy_wygrana_result[1]:
@@ -102,12 +104,9 @@ while True:
                             lista[i] = 4
                     win_condition = True
 
-                # zmiana tury
-                kolej = not kolej
+                
                 reset_button.is_clicked(pygame.mouse.get_pos(), reset)
                 
-    
-
 
     screen.fill((128,128,127))
 
