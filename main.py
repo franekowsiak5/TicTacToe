@@ -61,16 +61,17 @@ def czy_wygrana():
     lista_wyg=[(0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6)]
     for i in lista_wyg:
         if lista[i[0]] == lista[i[1]] == lista[i[2]] and lista[i[0]] != 0:
-            if lista[i[0]] == 1:
-                wygrany = "o"
-            else:
-                wygrany = "x"
-            print(f"wygrana dla {wygrany}")
-            return True
-    return False
+            return [True, i]
+    return [False, None]
 
+def reset():
+    lista.clear()
+    lista.extend([0,0,0,0,0,0,0,0,0])
+    global win_condition
+    win_condition = False
+win_condition = False
 kolej = True #True -> kolko, False-> krzyzyk
-reset_button = Button(500/2 + 100/2,10,100,50,"Reset")
+reset_button = Button(500/2 - 100/2,10,100,50,"Reset")
 while True:
     for event in pygame.event.get() :
         if event.type == pygame.QUIT:
@@ -79,18 +80,23 @@ while True:
         
         if event.type == pygame.MOUSEBUTTONDOWN:
             if event.button == 1:
-                print(pygame.mouse.get_pos())
                 kwadrat_index = sprawdz()
-                if kwadrat_index != None and lista[kwadrat_index] == 0 :
+                if kwadrat_index != None and lista[kwadrat_index] == 0 and not win_condition:
                     if kolej :
                         lista[kwadrat_index] = 1
                     else:
                         lista[kwadrat_index] = 2
-                if czy_wygrana():
-                    lista = [0,0,0,0,0,0,0,0,0] #1-kolko, 2-krzyzyk
+                czy_wygrana_result = czy_wygrana()
+                if czy_wygrana_result[0]:
+                    for i in czy_wygrana_result[1]:
+                        if lista[i] == 1:
+                            lista[i] = 3
+                        elif lista[i] == 2:
+                            lista[i] = 4
+                    win_condition = True
 
                 kolej = not kolej
-                reset_button.is_clicked(pygame.mouse.get_pos(), lambda: lista.clear() or lista.extend([0,0,0,0,0,0,0,0,0]))
+                reset_button.is_clicked(pygame.mouse.get_pos(), reset)
                 
     
 
@@ -105,6 +111,10 @@ while True:
                 screen.blit(o,(x_pos,y_pos))
             elif lista[x+(y*3)] == 2:
                 screen.blit(xn,(x_pos,y_pos))
+            elif lista[x+(y*3)] == 3:
+                screen.blit(o_z,(x_pos,y_pos))
+            elif lista[x+(y*3)] == 4:
+                screen.blit(x_z,(x_pos,y_pos))
             else:
                 pygame.draw.rect(screen,(255,255,255),(x_pos,y_pos,square_size,square_size))
 
