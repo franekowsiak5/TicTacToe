@@ -25,6 +25,7 @@ o_z = pygame.transform.scale(o_z,(square_size,square_size))
 
 margin = 2
 
+
 # plansza 3x3:
 # 0 = puste
 # 1 = kółko
@@ -85,14 +86,17 @@ def reset():
     win_condition = False
     kolej = random.choice([True, False])
 
+
+
+def kolej_check():
+    if kolej:
+        return "o"
+    else:
+        return "x"
 win_condition = False
 
 kolej = random.choice([True, False]) #True -> kolko, False-> krzyzyk, #random.choice żeby losowac kolej na początku gry
-
-if kolej:
-    kolej_symbol = "o"
-else:
-    kolej_symbol = "x"
+kolej_symbol = kolej_check()
     
 reset_button = Button(width/2 + 10,10,100,50,"Reset")
 
@@ -114,11 +118,7 @@ while True:
                         lista[kwadrat_index] = 2
 
                     kolej = not kolej # zmiana tury
-
-                    if kolej:
-                        kolej_symbol = "o"
-                    else:
-                        kolej_symbol = "x"
+                    kolej_symbol = kolej_check()
 
                 czy_wygrana_result = czy_wygrana()
                 if czy_wygrana_result[0]:
@@ -140,6 +140,7 @@ while True:
 
                 
                 reset_button.is_clicked(pygame.mouse.get_pos(), reset)
+                kolej_symbol = kolej_check()
                 
 
     screen.fill((128,128,127))
