@@ -5,7 +5,7 @@ import random
 pygame.init()
 pygame.font.init()
 
-width,height=500,500
+width,height=800,500
 
 wynik_font = pygame.font.SysFont("Arial", 20)
 kolej_font = pygame.font.SysFont("Arial", 20)
@@ -81,7 +81,10 @@ def reset():
     lista.clear()
     lista.extend([0,0,0,0,0,0,0,0,0])
     global win_condition
+    global kolej
     win_condition = False
+    kolej = random.choice([True, False])
+
 win_condition = False
 
 kolej = random.choice([True, False]) #True -> kolko, False-> krzyzyk, #random.choice żeby losowac kolej na początku gry
@@ -91,7 +94,7 @@ if kolej:
 else:
     kolej_symbol = "x"
     
-reset_button = Button(500/2 +10,10,100,50,"Reset")
+reset_button = Button(width/2 + 10,10,100,50,"Reset")
 
 
 while True:
@@ -122,10 +125,8 @@ while True:
                     #sprawdza kto wygrał i zmienia wynik
                     if czy_wygrana_result[2] == 1: #kolko
                         wynik[0] += 1
-                        print(wynik[0])
                     elif czy_wygrana_result[2] == 2: #krzyzyk
                         wynik[1] += 1
-                        print(wynik[1])
 
                     #sprawdza kto wygrał i zmienia kolor symbolu na planszy
                     for i in czy_wygrana_result[1]:
@@ -144,15 +145,15 @@ while True:
     screen.fill((128,128,127))
     
     #wynik w UI
-    pygame.draw.rect(screen,(255,255,255),(140,10,100,50))
+    pygame.draw.rect(screen,(255,255,255),(width/2 - 100,10,100,50))
     wynik_text_surf = wynik_font.render((f"o:{wynik[0]} x:{wynik[1]} "), True, (0,0,0))
-    wynik_text_rect = wynik_text_surf.get_rect(center=(190,35))
+    wynik_text_rect = wynik_text_surf.get_rect(center=(width/2 - 50,35))
     screen.blit(wynik_text_surf, wynik_text_rect)
 
     #kolej w UI
-    pygame.draw.rect(screen,(255,255,255),(140,415,220,50))
+    pygame.draw.rect(screen,(255,255,255),(width/2 - 110,415,220,50))
     kolej_text_surf = kolej_font.render((f"kolej {kolej_symbol} "), True, (0,0,0))
-    kolej_text_rect = kolej_text_surf.get_rect(center=(250,440))
+    kolej_text_rect = kolej_text_surf.get_rect(center=(width/2,440))
     screen.blit(kolej_text_surf, kolej_text_rect)
 
 
